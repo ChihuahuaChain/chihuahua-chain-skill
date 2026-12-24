@@ -159,7 +159,7 @@ app (on the testnet, just use the faucet; see
 
 > **HUAHUA liquidity is thin.** A large buy moves the price hard. Split big
 > acquisitions, set a slippage bound, and check the quote first. For trading within
-> Chihuahua itself, use [Huahuaswap](ecosystem.md#huahuaswap-the-native-dex) or
+> Chihuahua itself, use the [native DEX pools](ecosystem.md#native-dex-pools) or
 > [Huahua P2P](p2p-agents.md).
 
 ## Chihuahua-specific notes

@@ -7,7 +7,7 @@ description: >-
   chain ID; gas, the 500uhuahua consensus minimum, "insufficient fee" or out of
   gas; the woofnet-6 testnet and faucet; CosmWasm contracts; wallets, sending
   HUAHUA, display vs base units; dApps with CosmJS and Keplr/Huallet; meme tokens
-  (tokenfactory, Huahuaswap launchpad, cw20), NFTs, burning; Huahuaswap; trading
+  (tokenfactory, cw20), NFTs, burning; native DEX pools (x/liquidity); trading
   on Huahua P2P, incl. AI agents paying with x402; IBC and Skip Go; nodes,
   validators, relayers (Huahua Node Manager, upgrades). Trigger on "Chihuahua
   chain", "HUAHUA", "chihuahua-1", "uhuahua", "chihuahuad", "woofnet",
@@ -70,7 +70,7 @@ node reports (`curl -s <rpc>/status | jq -r .result.node_info.network`) equals
 | Write, compile, store, instantiate, execute, or query a **CosmWasm contract** | [references/smart-contracts.md](references/smart-contracts.md) |
 | Build a **dApp / frontend / bot**: CosmJS, generate a wallet, sign txs, add the chain to Keplr/Huallet | [references/dapp-dev.md](references/dapp-dev.md) |
 | Move HUAHUA **cross-chain** (IBC via Osmosis, Skip Go) or **acquire HUAHUA** | [references/skip-go.md](references/skip-go.md) |
-| Use **Huahuaswap** and its launchpad, launch a **meme token** (tokenfactory or cw20), mint **NFTs** (cw721), **burn** HUAHUA, find the ecosystem dApps | [references/ecosystem.md](references/ecosystem.md) |
+| Use the **native DEX pools**, launch a **meme token** (tokenfactory or cw20), mint **NFTs** (cw721), **burn** HUAHUA, find the ecosystem dApps | [references/ecosystem.md](references/ecosystem.md) |
 | Trade on **Huahua P2P** (escrowed peer-to-peer offers), from code or as an **AI agent paying with x402** | [references/p2p-agents.md](references/p2p-agents.md) |
 | Run a **node**, a **validator** or an **IBC relayer** (Huahua Node Manager, snapshots, cosmovisor, upgrades) | [references/node-ops.md](references/node-ops.md) |
 

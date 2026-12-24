@@ -30,7 +30,7 @@ you work on Chihuahua.
 | `references/smart-contracts.md` | CosmWasm lifecycle: compile → optimize → permission check → store → instantiate → execute → migrate, and burning from a contract |
 | `references/dapp-dev.md` | CosmJS (>= 0.39) after v10, Keplr/Huallet, wallet generation, gas and fees, sending HUAHUA, contracts, WebSocket events |
 | `references/skip-go.md` | IBC via Osmosis (the live path), Skip Go routes, acquiring HUAHUA |
-| `references/ecosystem.md` | The ecosystem dApps, Huahuaswap (x/liquidity) and its launchpad, tokenfactory and cw20 tokens, burning, NFTs (cw721) |
+| `references/ecosystem.md` | The ecosystem dApps, native DEX pools (x/liquidity), tokenfactory and cw20 tokens, burning, NFTs (cw721) |
 | `references/p2p-agents.md` | Huahua P2P: the contract, the x402 agent API, a tested CosmJS payer, safety rules for agents |
 | `references/node-ops.md` | Operator path: Huahua Node Manager, validators, cosmovisor upgrades, IBC relayers |
 | `assets/chain-info.json` | Drop-in Keplr/Huallet `experimentalSuggestChain` config |

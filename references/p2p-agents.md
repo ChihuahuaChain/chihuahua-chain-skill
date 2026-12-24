@@ -21,7 +21,7 @@ pool and no price oracle: makers set prices.
 | LLM summary | https://p2p.chihuahua.wtf/llms.txt |
 | Trading fee | 0.1% when HUAHUA is one side, 0.3% otherwise; half of every HUAHUA fee is burned |
 | Partial fills | an offer may allow buying a part (`partial`, `min_fill`) |
-| Listing | any token for 100 USDC or 20M HUAHUA; Huahuaswap launchpad tokens that completed their curve list free |
+| Listing | any token for 100 USDC or 20M HUAHUA; tokens that completed their curve on the closed Huahuaswap launchpad list free |
 | Gas per action | create ~150, fill ~210, cancel ~135 HUAHUA (at 500 uhuahua per gas) |
 
 ## The agent API (x402)
@@ -168,7 +168,7 @@ attach **exactly** the price from `fill_quote`, in one coin; anything else is re
 - **Check every 402 before signing:** `payTo` is the P2P contract, `network` is
   `cosmos:chihuahua-1`, `extra.msg` is the action you asked for, and the amount is
   within a cap you set per token. Read `GET /api/offers/{id}/quote` first and compare
-  the price with the market (Huahuaswap reserves, Osmosis, CoinGecko): makers set
+  the price with the market (native pool reserves, Osmosis, CoinGecko): makers set
   prices freely.
 - **Tokenfactory tokens can have powerful admins.** A `factory/...` denom's admin can
   force-transfer or burn it from any account, escrow included. Check

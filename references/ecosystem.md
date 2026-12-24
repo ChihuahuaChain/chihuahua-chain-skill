@@ -1,12 +1,11 @@
-# Chihuahua Ecosystem: dApps, Huahuaswap, Tokens & NFTs
+# Chihuahua Ecosystem: dApps, Native Pools, Tokens & NFTs
 
 Chihuahua is a meme chain, and the most on-theme things to build here are tokens and
-the apps around them. This guide covers the live ecosystem dApps, the native DEX and
-its launchpad, and how to launch and burn your own assets:
+the apps around them. This guide covers the live ecosystem dApps, the native DEX
+pools, and how to launch and burn your own assets:
 
 - [Ecosystem at a glance](#ecosystem-at-a-glance)
-- [Huahuaswap: the native DEX](#huahuaswap-the-native-dex)
-- [The Huahuaswap launchpad](#the-huahuaswap-launchpad)
+- [Native DEX pools](#native-dex-pools)
 - [Launch a meme token: two paths](#launch-a-meme-token-two-paths)
   - [Native factory denom (tokenfactory)](#native-factory-denom-tokenfactory)
   - [cw20 contract token: portable alternative](#cw20-contract-token-portable-alternative)
@@ -28,7 +27,6 @@ Everything here builds on the CosmWasm and CosmJS mechanics in
 
 | App | What it is |
 |-----|------------|
-| [Huahuaswap](https://swap.chihuahua.wtf) | Native DEX (x/liquidity pools against HUAHUA) and memecoin launchpad. `huahuaswap.com` redirects here. |
 | [Huahua P2P](https://p2p.chihuahua.wtf) | Peer-to-peer escrow exchange between any two listed tokens, with an agent API paid through x402; see [p2p-agents.md](p2p-agents.md) |
 | [Dogtags](https://tags.chihuahua.wtf) | Name service: a readable name for a `chihuahua1...` address |
 | [Huahua Prediction](https://predict.chihuahua.wtf) | BTC and ETH up-or-down rounds, in USDC |
@@ -45,11 +43,14 @@ chihuahuad query wasm contract-state smart <DOGTAGS> '{"resolve":{"alias":"burn"
 chihuahuad query wasm contract-state smart <DOGTAGS> '{"reverse":{"address":"chihuahua1..."}}' --node "$NODE"
 ```
 
-## Huahuaswap: the native DEX
+## Native DEX pools
 
-[swap.chihuahua.wtf](https://swap.chihuahua.wtf) is Chihuahua's DEX. Its pools are the
-chain's own **`x/liquidity` module** (the Gravity DEX design, maintained in the
-chain repo), not a CosmWasm contract. Each pool pairs a token with `uhuahua`; prices
+> **The Huahuaswap app is paused** (since December 2026): it only allows withdrawals,
+> and its launchpad is closed. The pools below belong to the chain and keep working
+> from Huallet, the CLI or your own code.
+
+Chihuahua's DEX is the chain's own **`x/liquidity` module** (the Gravity DEX design,
+maintained in the chain repo), not a CosmWasm contract. Each pool pairs a token with `uhuahua`; prices
 come from the ratio of the reserves.
 
 | Parameter | Value (2026-11-10) |
@@ -84,32 +85,11 @@ package `liquidity.v1beta1` in the chain repo; they are not in `cosmjs-types`, s
 register them yourself or send them through the CLI). Pools are thin: always quote
 from the reserves and show the user the expected output.
 
-## The Huahuaswap launchpad
-
-Memecoins launched on Huahuaswap go through the `huahua-factory` CosmWasm contract
-`chihuahua1sj9verkuk8aa9jrngnpwup6zjht4vwngjlpemnt9w38ccp0qnlcswvsuzc`: it creates a
-tokenfactory denom `factory/<factory>/<subdenom>`, sells it along a **bonding curve**,
-and when the curve completes ("graduates") the token moves to a Huahuaswap pool.
-Create and buy through the app; read the state from the contract:
-
-```bash
-FACTORY=chihuahua1sj9verkuk8aa9jrngnpwup6zjht4vwngjlpemnt9w38ccp0qnlcswvsuzc
-# every launched token, 50 per page (pass "start_after":"<subdenom>" for the next page)
-chihuahuad query wasm contract-state smart $FACTORY '{"get_tokens_with_pagination":{"limit":50}}' --node "$NODE" --output json \
-  | jq '.data.tokens[] | {subdenom, name, denom, completed}'
-# one token
-chihuahuad query wasm contract-state smart $FACTORY '{"token_info":{"subdenom":"beer"}}' --node "$NODE"
-```
-
-`completed: true` means the bonding curve is done. Some apps treat graduated tokens
-specially (Huahua P2P lists them for free).
-
 ## Launch a meme token: two paths
 
 On Chihuahua, prefer the **native factory denom** (`x/tokenfactory`): there's no
 contract to deploy, maintain or migrate. Use **cw20** only when you need
-contract-level logic or the exact cw20 standard. (Or launch through the
-[launchpad](#the-huahuaswap-launchpad) to get a bonding curve and a pool.)
+contract-level logic or the exact cw20 standard.
 
 ### Native factory denom (tokenfactory)
 
@@ -146,7 +126,7 @@ chihuahuad tx tokenfactory change-admin "$DENOM_FULL" \
 Run `chihuahuad tx tokenfactory --help` for the full list (it also has
 `create-stakedrop`, which lets a token's creator drop it to stakers between two block heights). Because
 it's a native bank denom, it works everywhere `uhuahua` does: `bank send`, balances,
-Huahuaswap pools, IBC.
+native DEX pools, IBC.
 
 ### cw20 contract token: portable alternative
 
@@ -166,7 +146,7 @@ chihuahuad tx wasm instantiate <CW20_CODE_ID> '{
    --from "$KEY" $TXFLAGS
 ```
 
-Note that Huahuaswap pools (`x/liquidity`) take native denoms, so a cw20 token
+Note that native DEX pools (`x/liquidity`) take native denoms, so a cw20 token
 cannot be pooled there directly; that's another reason to prefer tokenfactory.
 (`cw20-base` and `cw721-base` come from the CosmWasm `cw-plus`/`cw-nfts` repos; build
 them with the optimizer like any contract; see
