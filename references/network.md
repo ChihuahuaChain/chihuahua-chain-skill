@@ -36,7 +36,7 @@ prefer the `chihuahua.wtf` ones.
 | Daemon | `chihuahuad` |
 | Node home | `$HOME/.chihuahuad` |
 | Source | https://github.com/ChihuahuaChain/chihuahua |
-| Current binary | `v10.0.1`: Cosmos SDK v0.54.4, CometBFT v0.39.4, ibc-go v11.2, wasmd v0.70.4 / wasmvm v3, Go 1.26.5 |
+| Current binary | `v10.1.2`: Cosmos SDK v0.54.4, CometBFT v0.39.4, ibc-go v11.2, wasmd v0.70.6 / wasmvm v3.0.10, Go 1.26.12 |
 
 > Always confirm the latest [release](https://github.com/ChihuahuaChain/chihuahua/releases)
 > and any upgrade proposal in voting on
@@ -52,6 +52,9 @@ prefer the `chihuahua.wtf` ones.
 | v9.5.0 | #100 | 25,571,500 (2026-10-02) | Retired the Alliance module (#99): its HUAHUA went back to the ecosystem fund, staked ampGASH and unclaimed rewards were burned. `fee_payer` event attribute is bech32 again, which unblocked the Hermes relayer. |
 | v10.0.0 | #101 | 25,586,332 (2026-10-03) | Cosmos SDK v0.54.4, CometBFT v0.39.4, ibc-go v11, wasmd v0.70 / wasmvm v3. Removed modules: alliance, nft, circuit, crisis, capability, ICS-29 fee, x/params. `x/liquidity` maintained in-house; `x/group` kept. On-chain counter of burned fees. |
 | v10.0.1 | #106 | 25,742,780 (2026-10-14) | **Minimum gas price in consensus** (x/feeburn `min_gas_prices`, set to 500 uhuahua). The x/feeburn module account becomes the public burn address. Max contract size 1600 KiB (was 800). Atomic, fail-safe liquidity batches. Upgrade and consensus hardening. |
+| v10.1.0 | #108 | 26,239,240 (2026-11-17) | Same SDK, CometBFT, ibc-go and wasmd versions. A contract that uses IBC lifecycle callbacks must set `ibc_callback` to its own address. Group weights and decision policy values are bounded. [Notes](https://github.com/ChihuahuaChain/chihuahua/blob/main/mainnet/UPGRADES/v10.1.0/README.md) |
+| v10.1.1 |  | no upgrade height (2026-12-17) | **Required** on every node, installed in place of v10.1.0. wasmd v0.70.6 and wasmvm v3.0.10 fix a contract engine flaw used in a failed attack ([incident report](https://github.com/ChihuahuaChain/chihuahua/blob/main/mainnet/incidents/2026-12-17.md)). [Notes](https://github.com/ChihuahuaChain/chihuahua/blob/main/mainnet/UPGRADES/v10.1.1/README.md) |
+| v10.1.2 |  | no upgrade height (2026-12-18) | Recommended, compatible with v10.1.1. Release binaries load at a random address. [Notes](https://github.com/ChihuahuaChain/chihuahua/blob/main/mainnet/UPGRADES/v10.1.2/README.md) |
 
 What these mean for code written before October 2026:
 
@@ -287,14 +290,14 @@ being wound down by Circle. See [skip-go.md](skip-go.md) for routing.
 On Linux, download the static `chihuahuad_linux_amd64` or `chihuahuad_linux_arm64`
 binary from the [release page](https://github.com/ChihuahuaChain/chihuahua/releases)
 and check it against the published sha256. Elsewhere (e.g. macOS), build from source:
-`v10.0.1` needs **Go 1.26.5** (confirm against `go.mod` of the tag you check out).
+`v10.1.2` needs **Go 1.26.12** (confirm against `go.mod` of the tag you check out).
 [`scripts/install-chihuahuad.sh`](../scripts/install-chihuahuad.sh) does this:
 
 ```bash
 git clone https://github.com/ChihuahuaChain/chihuahua
 cd chihuahua
 git fetch --tags
-git checkout v10.0.1    # latest release; or the current consensus version
+git checkout v10.1.2    # latest release; or the current consensus version
 make install            # installs chihuahuad to $GOPATH/bin
 chihuahuad version      # verify
 ```
@@ -426,7 +429,7 @@ Don't sync from genesis (slow). Either:
   `trust_hash` taken from `/block`.
 
 Prerequisites on Ubuntu/Debian: `curl`, `jq`, `lz4`, `chrony`; plus `make`, `gcc`,
-`git` and Go 1.26.5 if you build from source.
+`git` and Go 1.26.12 if you build from source.
 
 > **Fetch peers, snapshots and the binary version live, never hardcode them.** Cross-
 > check the [repo releases](https://github.com/ChihuahuaChain/chihuahua/releases) and
@@ -436,7 +439,7 @@ Prerequisites on Ubuntu/Debian: `curl`, `jq`, `lz4`, `chrony`; plus `make`, `gcc
 
 ## Testnet: woofnet-6
 
-A public testnet, started 2026-09-27 and upgraded to the mainnet binary (v10.0.1).
+A public testnet, started 2026-09-27 and upgraded to the mainnet binary (v10.1.2).
 Use it for every first deploy and rehearsal:
 
 | Field | Value |

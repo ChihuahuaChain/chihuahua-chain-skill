@@ -38,7 +38,7 @@ Don't load every reference: progressive disclosure keeps context lean.
 | Base denom | `uhuahua` (micro) |
 | Display denom | `huahua`: 1 HUAHUA = 1e6 uhuahua |
 | CLI daemon | `chihuahuad` (node home `~/.chihuahuad`) |
-| Chain version | **v10.0.1** (Cosmos SDK v0.54.4, CometBFT v0.39.4, ibc-go v11, wasmd v0.70 / wasmvm v3; builds with Go 1.26.5) |
+| Chain version | **v10.1.2** (Cosmos SDK v0.54.4, CometBFT v0.39.4, ibc-go v11, wasmd v0.70 / wasmvm v3; builds with Go 1.26.12) |
 | Source / releases | https://github.com/ChihuahuaChain/chihuahua |
 | Primary RPC | `https://rpc.chihuahua.wtf` |
 | Primary REST/LCD | `https://api.chihuahua.wtf` |
@@ -86,7 +86,7 @@ node reports (`curl -s <rpc>/status | jq -r .result.node_info.network`) equals
   the network vars and a `chihuahuad`-with-node-flags wrapper into your shell.
   (Run `huahua woof` for a friendly reminder. 🐕)
 - [`scripts/install-chihuahuad.sh`](scripts/install-chihuahuad.sh): build the
-  `chihuahuad` CLI from source at the current release (`v10.0.1`, Go 1.26.5). On
+  `chihuahuad` CLI from source at the current release (`v10.1.2`, Go 1.26.12). On
   Linux, the release page also ships static amd64 and arm64 binaries.
 
 ## Operating principles
@@ -110,6 +110,6 @@ node reports (`curl -s <rpc>/status | jq -r .result.node_info.network`) equals
    [references/smart-contracts.md](references/smart-contracts.md) shows how to
    check it (`chihuahuad query wasm params`) and how to deploy under either regime.
 5. **Mainnet is real money.** Rehearse on the public **woofnet-6 testnet** (free
-   HUAHUA from its faucet, same v10.0.1 binary, wasm upload open) or on a local
+   HUAHUA from its faucet, same v10.1.2 binary, wasm upload open) or on a local
    single-node chain, then promote to `chihuahua-1`. See
    [references/network.md](references/network.md#testnet-woofnet-6).

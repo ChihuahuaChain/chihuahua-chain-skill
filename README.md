@@ -59,7 +59,7 @@ huahua woof                       # 🐕
 | WebSocket | `wss://rpc.chihuahua.wtf/websocket` |
 | Explorer | `https://explorer.chihuahua.wtf` |
 | Gas price | **`500uhuahua` minimum, enforced in consensus** (x/feeburn, since v10.0.1); pad gas by 1.6 |
-| Current binary | `v10.0.1` (Cosmos SDK v0.54.4, CometBFT v0.39.4, Go 1.26.5) |
+| Current binary | `v10.1.2` (Cosmos SDK v0.54.4, CometBFT v0.39.4, Go 1.26.12) |
 | Testnet | `woofnet-6` with a faucet at `https://testnet-faucet.chihuahua.wtf` |
 | Source | https://github.com/ChihuahuaChain/chihuahua |
 
