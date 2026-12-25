@@ -93,9 +93,10 @@ cosmwasm-check artifacts/*.wasm
 
 ## Step 0.5: Check upload permissions FIRST
 
-Chihuahua's `code_upload_access` is a governance parameter. As of 2026-11-10 it is
-**`Everybody`** (anyone can `store-code`), on mainnet and on woofnet-6. Check before
-you build a deploy plan:
+Chihuahua's `code_upload_access` is a governance parameter. On mainnet it is
+**`AnyOfAddresses`** since proposal #109: only approved addresses can
+`store-code`, and everyone else goes through governance. On woofnet-6 it is still
+`Everybody` (checked 2026-12-25). Check before you build a deploy plan:
 
 ```bash
 chihuahuad query wasm params --node "$NODE" --output json | jq
@@ -106,7 +107,8 @@ Read `code_upload_access.permission`:
 - `Everybody`: permissionless. Use [Step 3](#step-3-store-the-code).
 - `Nobody`: uploads are closed; go through governance
   ([Step 3-gov](#step-3-gov-store-via-governance-permissioned-path)).
-- `AnyOfAddresses`: only the listed addresses can upload.
+- `AnyOfAddresses`: only the listed addresses can upload. If yours is not listed, go
+  through governance ([Step 3-gov](#step-3-gov-store-via-governance-permissioned-path)).
 
 Also note `instantiate_default_permission` (today `Everybody`).
 
@@ -139,7 +141,8 @@ sha256sum artifacts/my_contract.wasm
 
 ## Step 3-gov: Store via governance (permissioned path)
 
-If uploads are ever gated, submit a store-code governance proposal and rally a vote:
+This is the mainnet path for any address that is not on the approved list. Submit a
+store-code governance proposal and rally a vote:
 
 ```bash
 chihuahuad tx wasm submit-proposal wasm-store artifacts/my_contract.wasm \

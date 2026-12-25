@@ -105,7 +105,8 @@ node reports (`curl -s <rpc>/status | jq -r .result.node_info.network`) equals
    right. Broadcasting to the wrong chain ID just fails; broadcasting a wrong
    amount spends real funds.
 4. **Confirm permissions before deploying a contract.** `code_upload_access` is
-   open to everybody today, but it is a governance parameter.
+   **limited to approved addresses** on mainnet since proposal #109, so
+   anyone else needs a governance proposal. Governance can change it again.
    [references/smart-contracts.md](references/smart-contracts.md) shows how to
    check it (`chihuahuad query wasm params`) and how to deploy under either regime.
 5. **Mainnet is real money.** Rehearse on the public **woofnet-6 testnet** (free
