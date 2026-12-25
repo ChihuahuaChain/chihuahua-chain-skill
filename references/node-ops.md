@@ -100,8 +100,10 @@ Point the node's own CLI at itself (`node = "tcp://localhost:26657"` in
 ## Upgrades with cosmovisor
 
 Chihuahua coordinates upgrades through governance: a software-upgrade proposal names
-the plan and the target height (recent ones: v9.5.0 #100, v10.0.0 #101, v10.0.1 #106;
-the chain is on **v10.0.1**). A node on the wrong binary at the upgrade height halts.
+the plan and the target height (recent ones: v9.5.0 #100, v10.0.0 #101, v10.0.1 #106,
+v10.1.0 #108). A node on the wrong binary at the upgrade height halts. The chain now runs
+**v10.1.2**, which has no upgrade height: put it in the existing `v10.1.0` directory. Do not
+run v10.1.0 itself, since v10.1.1 replaced it as a required security release.
 **Cosmovisor** swaps the binary at that height:
 
 ```bash
